@@ -1,0 +1,153 @@
+/* The launch page uses the lock screen itself as its central visual. */
+:root{--launch-ink:#102947;--launch-blue:#0b65ca;--launch-cyan:#17b7d7;--launch-sky:#def5fb;--launch-paper:#fbfdff}
+body{background:var(--launch-paper);color:var(--launch-ink)}
+::selection{background:#8de1ef;color:#0a3158}
+.hero{padding:0;background:var(--launch-paper)}
+.hero-stage{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);align-items:stretch;gap:clamp(28px,4vw,64px);min-height:650px;padding-block:42px 70px}
+.hero-copy{width:auto;max-width:none;margin:0;padding:26px 0 24px;text-align:left;align-self:center;z-index:2}
+.hero h1{max-width:610px;margin:0 0 28px;font-size:clamp(50px,4.2vw,61px);line-height:1.07;letter-spacing:-.04em;font-weight:650;text-wrap:balance}
+.glance{color:inherit;background:none;-webkit-background-clip:initial;background-clip:initial;white-space:nowrap}
+.hero-description{max-width:490px;margin:0;color:#425d75;font-size:18px;line-height:1.65}
+.hero-actions{justify-content:flex-start;gap:28px;margin-top:32px}
+.hero-actions .button{padding:17px 23px;background:var(--launch-blue);box-shadow:none;color:#fff;font-size:13px}
+.hero-actions .button:hover{background:#084e9d;box-shadow:none}
+.hero-actions .text-link{color:#124f86;font-size:13px}
+.hero-actions .text-link:hover{color:#087aa3}
+.preview-controls{max-width:480px;margin-top:54px;text-align:left}
+.control-label{margin:0 0 13px;color:#315c78;font-size:13px;font-weight:650;letter-spacing:0;text-transform:none}
+.view-tabs{display:flex;flex-wrap:wrap;width:100%;max-width:450px;gap:7px;padding:0;border:0;background:none}
+.view-tabs button{display:inline-flex;flex:1 1 0;justify-content:center;gap:7px;min-width:112px;min-height:48px;padding:11px 10px;border:1px solid #b9d9e8;border-radius:9px;background:#f2f9fc;color:#175275;font-size:12px;font-weight:650;box-shadow:none;transition:background .2s,color .2s,border-color .2s,transform .2s}
+.view-tabs button .icon{width:18px;height:18px}
+.view-tabs button:hover{background:#e2f5fa;color:#074d7e;transform:translateY(-1px)}
+.view-tabs button[aria-selected=true],.view-tabs button[aria-selected=true]:hover{border-color:#0b65ca;background:#0b65ca;color:white;box-shadow:none}
+.demo-caption{margin:13px 0 0;color:#5f7b8d;font-size:11px}
+.android-note{justify-content:flex-start;margin-top:30px;color:#527187;font-size:11px}
+.android-note .icon{color:#0b79aa}
+.preview-area{position:relative;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;width:100%;height:auto;min-height:620px;padding:34px 26px;border:0;border-radius:0;background:var(--launch-sky);box-shadow:none;overflow:hidden;scroll-margin-top:96px}
+.preview-area::after{content:"";position:absolute;right:30px;bottom:23px;width:56px;height:4px;border-radius:4px;background:#7bcce0;opacity:.65}
+.phone-wrap{z-index:2;grid-column:auto;grid-row:auto;justify-self:center;transform:scale(1.06);margin:0;filter:drop-shadow(12px 20px 16px #0d4a7d30)}
+.orbit-one{width:455px;height:455px;top:50%;bottom:auto;left:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 38% 28%,#fbffff,#a9e5f0 63%,#70cce4 100%);box-shadow:none}
+.orbit-two{display:none}
+
+/* A split reading path connects each use case back to the working phone. */
+.why-section{padding:112px 0 118px;border:0;background:#edf7fb}
+.why-layout{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(48px,7vw,112px);align-items:start}
+.section-intro{display:block;position:sticky;top:122px;margin:0;text-align:left}
+.section-intro h2{margin:0 0 26px;color:#0c2b48;font-size:clamp(38px,4.1vw,54px);line-height:1.1;letter-spacing:-.04em;font-weight:630}
+.section-intro h2 span{color:inherit}
+.section-intro>p:last-child{max-width:390px;margin:0;color:#425d75;font-size:17px;line-height:1.7}
+.feature-grid{display:block;gap:0}
+.feature{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:20px;min-height:0;margin:0;padding:26px 0 34px;border:0;border-bottom:1px solid #bddce9;background:transparent}
+.feature:first-child{padding-top:0}
+.feature:last-child{border-bottom:0;padding-bottom:0}
+.feature h3{grid-column:1/-1;margin:0 0 9px;color:#0d3b65;font-size:clamp(23px,2.5vw,31px);letter-spacing:-.035em;font-weight:625}
+.feature>p{grid-column:1;min-height:0;max-width:385px;margin:0;color:#455e70;font-size:15px;line-height:1.65}
+.feature-link{grid-column:2;align-self:end;display:inline-flex;gap:10px;align-items:center;white-space:nowrap;margin:0;padding:10px 0;color:#0759ac;font-size:12px;font-weight:700}
+.feature-link:hover{color:#0d95b4}
+.feature-link .icon{width:17px;height:17px;transition:transform .2s}
+.feature-link:hover .icon{transform:translateX(4px)}
+
+/* The dark chapter makes the three-step path easy to scan. */
+.rhythm-band{background:#0d2f56;color:#f2fbff}
+.rhythm-section{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(52px,7vw,108px);padding-block:112px 116px}
+.rhythm-heading{text-align:left}
+.rhythm-heading h2{margin:0 0 27px;color:#f1fbff;font-size:clamp(38px,4vw,52px);line-height:1.13;letter-spacing:-.04em;font-weight:625}
+.rhythm-heading>p:last-child{max-width:390px;margin:0;color:#bfd9e8;font-size:16px;line-height:1.7}
+.steps{margin:0;padding:0;max-width:none}
+.steps li{display:grid;grid-template-columns:38px minmax(0,1fr);gap:22px;align-items:start;margin:0;padding:0 0 30px;border:0}
+.steps li:last-child{padding-bottom:0}
+.step-number{display:grid;place-items:center;width:36px;height:36px;margin:1px 0 0;border:1px solid #79d3e5;border-radius:50%;background:transparent;color:#a8ecf5;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.steps h3{margin:0 0 7px;color:#f8fdff;font-size:20px;font-weight:630}
+.steps p{max-width:390px;margin:0;color:#c0dae9;font-size:15px;line-height:1.65}
+
+.closing{display:flex;align-items:center;justify-content:space-between;gap:48px;margin-block:108px 106px;padding:56px clamp(30px,5vw,72px);border-radius:0;background:#c5eef7;box-shadow:none;text-align:left;overflow:visible}
+.closing h2{margin:0;color:#0a3359;font-size:clamp(44px,5vw,68px);line-height:1.04;letter-spacing:-.04em;font-weight:650}
+.closing>p:not(.eyebrow),.closing-copy p{margin:19px 0 0;color:#345c75;font-size:17px;line-height:1.5}
+.closing-action{display:flex;flex-direction:column;align-items:flex-start;gap:14px;flex:none}
+.closing .button{background:#0c396b;color:#fff;box-shadow:none;white-space:nowrap}
+.closing .button:hover{background:#145690;box-shadow:none}
+.closing-platform{margin:0;color:#416a7d;font-size:11px}
+.site-footer{border-top:1px solid #d5e8f3}
+
+@media(max-width:1100px){
+  .hero-stage{gap:22px}
+  .hero h1{font-size:clamp(45px,5vw,56px)}
+  .hero-description{font-size:16px}
+  .preview-area{min-height:590px;padding-inline:10px}
+  .phone-wrap{transform:scale(1)}
+  .orbit-one{width:395px;height:395px}
+  .feature{grid-template-columns:1fr}
+  .feature-link{grid-column:1;margin-top:11px;justify-self:start}
+}
+@media(max-width:1050px){
+  .hero-stage{grid-template-columns:1fr;gap:10px;padding-block:42px 0;min-height:0}
+  .hero-copy{max-width:640px;padding:0 0 28px}
+  .hero h1{max-width:none;font-size:clamp(51px,7vw,66px)}
+  .preview-controls{margin-top:36px}
+  .android-note{margin-top:19px}
+  .preview-area{min-height:610px;margin-inline:auto;width:100%;max-width:none}
+  .phone-wrap{transform:scale(1.04)}
+  .why-section{padding:88px 0}
+  .why-layout{grid-template-columns:1fr;gap:43px}
+  .section-intro{position:static;max-width:620px}
+  .section-intro>p:last-child{max-width:550px}
+  .feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .feature{display:flex;flex-direction:column;align-items:flex-start;min-height:230px;padding:0 0 15px;border:0}
+  .feature>p{font-size:14px}
+  .feature-link{margin-top:auto;padding-top:16px}
+  .rhythm-section{gap:44px}
+}
+@media(max-width:650px){
+  .hero-stage{padding-top:30px}
+  .hero-copy{text-align:left;padding-bottom:25px}
+  .hero h1{font-size:clamp(37px,9vw,52px);letter-spacing:-.04em;margin-bottom:19px}
+  .hero-description{max-width:490px;font-size:15px}
+  .hero-actions{justify-content:flex-start;flex-wrap:wrap;gap:12px 20px;margin-top:23px}
+  .hero-actions .button{padding:14px 17px;font-size:12px}
+  .hero-actions .text-link{font-size:12px}
+  .preview-controls{margin-top:31px}
+  .control-label{font-size:12px}
+  .view-tabs{gap:5px;max-width:none;flex-wrap:nowrap;border:0;background:none;padding:0}
+  .view-tabs button{min-width:0;min-height:46px;gap:5px;padding:8px 5px;border:1px solid #b9d9e8;border-radius:8px;background:#f2f9fc;font-size:11px}
+  .view-tabs button .icon{width:15px;height:15px}
+  .view-tabs button[aria-selected=true],.view-tabs button[aria-selected=true]:hover{background:#0b65ca;border-color:#0b65ca;color:#fff;box-shadow:none}
+  .android-note{justify-content:flex-start}
+  .preview-area{min-height:605px;padding:25px 10px;margin:0;overflow:hidden;border-radius:0}
+  .phone-wrap{transform:scale(1);margin:0}
+  .orbit-one{width:350px;height:350px}
+  .why-section{padding:72px 0}
+  .section-intro{text-align:left}
+  .section-intro h2{font-size:clamp(37px,9vw,47px);margin-bottom:18px}
+  .section-intro>p:last-child{font-size:15px;margin:0;max-width:none}
+  .feature-grid{display:block}
+  .feature{min-height:0;padding:24px 0 29px;border-bottom:1px solid #bddce9}
+  .feature:first-child{padding-top:0}
+  .feature:last-child{border-bottom:0;padding-bottom:0}
+  .feature h3{font-size:25px;margin-bottom:9px}
+  .feature>p{font-size:15px}
+  .feature-link{margin-top:10px;padding:7px 0;font-size:12px}
+  .rhythm-section{grid-template-columns:1fr;gap:43px;padding-block:77px}
+  .rhythm-heading h2{font-size:clamp(37px,9vw,49px);margin-bottom:18px}
+  .rhythm-heading>p:last-child{font-size:15px}
+  .steps li{gap:17px;padding-bottom:27px}
+  .steps h3{font-size:19px}
+  .steps p{font-size:14px}
+  .closing{display:block;margin-block:74px;padding:38px 27px}
+  .closing h2{font-size:clamp(48px,12vw,62px)}
+  .closing-copy p{font-size:15px;margin-top:16px}
+  .closing-action{margin-top:29px}
+  .closing .button{font-size:12px;padding:15px 19px}
+}
+@media(max-width:400px){
+  .hero h1{font-size:clamp(35px,9vw,39px)}
+  .hero-description{font-size:14px}
+  .hero-actions .button{font-size:11px}
+  .hero-actions .text-link{font-size:11px}
+  .view-tabs button{font-size:10px}
+  .phone-wrap{transform:scale(.92);margin:-20px 0}
+  .preview-area{min-height:555px}
+  .orbit-one{width:305px;height:305px}
+}
+@media(prefers-reduced-motion:reduce){
+  .view-tabs button,.feature-link .icon{transition:none}
+}

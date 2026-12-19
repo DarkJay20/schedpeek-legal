@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#effaff">
+  <meta name="description" content="Your day, just a glance away. Meet SchedPeek, the Android app that puts schedules, notes, and to-do lists on your lock screen.">
+  <title>SchedPeek — Your day, just a glance away.</title>
+  <meta property="og:title" content="SchedPeek — Your day, just a glance away.">
+  <meta property="og:description" content="Schedules, notes, and to-dos. Right on your Android lock screen.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/schedpeek-icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/schedpeek-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="launch.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <!-- Solar Icons by 480 Design, CC BY 4.0: https://solar-icons.vercel.app/docs/v2/community/license -->
+  <svg class="svg-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M2 12C2 8.22876 2 6.34315 3.17157 5.17157C4.34315 4 6.22876 4 10 4H14C17.7712 4 19.6569 4 20.8284 5.17157C22 6.34315 22 8.22876 22 12V14C22 17.7712 22 19.6569 20.8284 20.8284C19.6569 22 17.7712 22 14 22H10C6.22876 22 4.34315 22 3.17157 20.8284C2 19.6569 2 17.7712 2 14V12Z" stroke="currentColor" stroke-linecap="round"/>
+<path d="M7 4V2.5" stroke="currentColor" stroke-linecap="round"/>
+<path d="M17 4V2.5" stroke="currentColor" stroke-linecap="round"/>
+<path d="M2.5 9H21.5" stroke="currentColor" stroke-linecap="round"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><path d="M20.3116 12.6473L20.8293 10.7154C21.4335 8.46034 21.7356 7.3328 21.5081 6.35703C21.3285 5.58657 20.9244 4.88668 20.347 4.34587C19.6157 3.66095 18.4881 3.35883 16.2331 2.75458C13.978 2.15033 12.8504 1.84821 11.8747 2.07573C11.1042 2.25537 10.4043 2.65945 9.86351 3.23687C9.27709 3.86298 8.97128 4.77957 8.51621 6.44561C8.43979 6.7254 8.35915 7.02633 8.27227 7.35057L8.27222 7.35077L7.75458 9.28263C7.15033 11.5377 6.84821 12.6652 7.07573 13.641C7.25537 14.4115 7.65945 15.1114 8.23687 15.6522C8.96815 16.3371 10.0957 16.6392 12.3508 17.2435L12.3508 17.2435C14.3834 17.7881 15.4999 18.0873 16.415 17.9744C16.5152 17.9621 16.6129 17.9448 16.7092 17.9223C17.4796 17.7427 18.1795 17.3386 18.7203 16.7612C19.4052 16.0299 19.7074 14.9024 20.3116 12.6473Z" stroke="currentColor" stroke-linecap="round"/>
+<path d="M16.415 17.9741C16.2065 18.6126 15.8399 19.1902 15.347 19.6519C14.6157 20.3368 13.4881 20.6389 11.2331 21.2432C8.97798 21.8474 7.85044 22.1495 6.87466 21.922C6.10421 21.7424 5.40432 21.3383 4.86351 20.7609C4.17859 20.0296 3.87647 18.9021 3.27222 16.647L2.75458 14.7151C2.15033 12.46 1.84821 11.3325 2.07573 10.3567C2.25537 9.58627 2.65945 8.88638 3.23687 8.34557C3.96815 7.66065 5.09569 7.35853 7.35077 6.75428C7.77741 6.63996 8.16368 6.53646 8.51621 6.44531" stroke="currentColor" stroke-linecap="round"/>
+<path d="M11.7769 10L16.6065 11.2941" stroke="currentColor" stroke-linecap="round"/>
+<path d="M11 12.8975L13.8978 13.6739" stroke="currentColor" stroke-linecap="round"/></symbol>
+    <symbol id="i-checklist" viewBox="0 0 24 24"><path d="M14 16L16.1 18.5L20 13.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M21 6L3 6" stroke="currentColor" stroke-linecap="round"/>
+<path d="M21 10L3 10" stroke="currentColor" stroke-linecap="round"/>
+<path d="M10 14H3" stroke="currentColor" stroke-linecap="round"/>
+<path d="M10 18H3" stroke="currentColor" stroke-linecap="round"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12H20M14 18L20 12L14 6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><path d="M2 16C2 13.1716 2 11.7574 2.87868 10.8787C3.75736 10 5.17157 10 8 10H16C18.8284 10 20.2426 10 21.1213 10.8787C22 11.7574 22 13.1716 22 16C22 18.8284 22 20.2426 21.1213 21.1213C20.2426 22 18.8284 22 16 22H8C5.17157 22 3.75736 22 2.87868 21.1213C2 20.2426 2 18.8284 2 16Z" stroke="currentColor" stroke-linecap="round"/>
+<path d="M6 10V8C6 4.68629 8.68629 2 12 2C15.3137 2 18 4.68629 18 8V10" stroke="currentColor" stroke-linecap="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 13L9 17L19 7" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><circle cx="12" cy="13" r="3" stroke="currentColor" stroke-linecap="round"/>
+<path d="M9.77778 21H14.2222C17.3433 21 18.9038 21 20.0248 20.2646C20.51 19.9462 20.9267 19.5371 21.251 19.0607C22 17.9601 22 16.4279 22 13.3636C22 10.2994 22 8.76721 21.251 7.6666C20.9267 7.19014 20.51 6.78104 20.0248 6.46268C19.3044 5.99013 18.4027 5.82123 17.022 5.76086C16.3631 5.76086 15.7959 5.27068 15.6667 4.63636C15.4728 3.68489 14.6219 3 13.6337 3H10.3663C9.37805 3 8.52715 3.68489 8.33333 4.63636C8.20412 5.27068 7.63685 5.76086 6.978 5.76086C5.59733 5.82123 4.69555 5.99013 3.97524 6.46268C3.48995 6.78104 3.07328 7.19014 2.74902 7.6666C2 8.76721 2 10.2994 2 13.3636C2 16.4279 2 17.9601 2.74902 19.0607C3.07328 19.5371 3.48995 19.9462 3.97524 20.2646C5.09624 21 6.65675 21 9.77778 21Z" stroke="currentColor" stroke-linecap="round"/>
+<path d="M19 10H18" stroke="currentColor" stroke-linecap="round"/></symbol>
+    <symbol id="i-android" viewBox="0 0 24 24"><path d="m6 4 2 3m10-3-2 3M4 14a8 8 0 0 1 16 0H4Z"/><circle cx="8.5" cy="11" r=".6" fill="currentColor" stroke="none"/><circle cx="15.5" cy="11" r=".6" fill="currentColor" stroke="none"/><path d="M4 17h16"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" stroke="currentColor" stroke-linecap="round"/>
+<path d="M12 2V4" stroke="currentColor" stroke-linecap="round"/>
+<path d="M12 20V22" stroke="currentColor" stroke-linecap="round"/>
+<path d="M4 12L2 12" stroke="currentColor" stroke-linecap="round"/>
+<path d="M22 12L20 12" stroke="currentColor" stroke-linecap="round"/>
+<path d="M19.7778 4.22266L17.5558 6.25424" stroke="currentColor" stroke-linecap="round"/>
+<path d="M4.22217 4.22266L6.44418 6.25424" stroke="currentColor" stroke-linecap="round"/>
+<path d="M6.44434 17.5557L4.22211 19.7779" stroke="currentColor" stroke-linecap="round"/>
+<path d="M19.7778 19.7773L17.5558 17.5551" stroke="currentColor" stroke-linecap="round"/></symbol>
+  </svg>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-sentinel" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="header-bg" aria-hidden="true"></div>
+    <div class="header-inner wrap">
+      <a class="brand logo-wordmark" href="#" aria-label="SchedPeek home"><span class="wordmark-window"><img src="assets/schedpeek-wordmark.png" alt="" width="1983" height="793" decoding="async" fetchpriority="high"></span><img class="brand-icon-mobile" src="assets/schedpeek-icon.png" alt="" width="36" height="36"></a>
+      <nav aria-label="Main navigation"><a href="#why" aria-label="Why SchedPeek"><span class="nav-full">Why SchedPeek</span><span class="nav-short" aria-hidden="true">Why</span></a><a href="#how" aria-label="How it works"><span class="nav-full">How it works</span><span class="nav-short" aria-hidden="true">How</span></a></nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-stage wrap">
+        <div class="hero-copy">
+          <h1 id="hero-title">Your day,<br><span class="glance">just a glance away.</span></h1>
+          <p class="hero-description">Schedules, notes, and to-dos on your Android lock screen. A quick peek, then back to living.</p>
+          <div class="hero-actions"><a class="button primary" href="#preview">See the lock screen <svg class="icon"><use href="#i-arrow"/></svg></a><a class="text-link" href="#why">Why SchedPeek <span aria-hidden="true">↘</span></a></div>
+          <div class="preview-controls"><p class="control-label">Choose a view</p><div class="view-tabs" role="tablist" aria-label="Lock-screen view"><button id="tab-schedule" type="button" role="tab" aria-selected="true" aria-controls="panel-schedule" tabindex="0" data-view="schedule"><svg class="icon"><use href="#i-calendar"/></svg>Schedule</button><button id="tab-notes" type="button" role="tab" aria-selected="false" aria-controls="panel-notes" tabindex="-1" data-view="notes"><svg class="icon"><use href="#i-note"/></svg>Notes</button><button id="tab-todos" type="button" role="tab" aria-selected="false" aria-controls="panel-todos" tabindex="-1" data-view="todos"><svg class="icon"><use href="#i-checklist"/></svg>To-dos</button></div><p class="demo-caption">Interactive concept · Sample content</p><p class="sr-only" id="preview-announcement" role="status" aria-live="polite"></p></div>
+          <div class="android-note"><svg class="icon"><use href="#i-android"/></svg><span>Made for Android</span></div>
+        </div>
+        <div class="preview-area" id="preview" aria-label="Interactive SchedPeek phone preview">
+        <div class="orbit orbit-one" aria-hidden="true"></div><div class="orbit orbit-two" aria-hidden="true"></div>
+        <div class="phone-wrap">
+          <div class="phone" aria-label="Sample Android lock screen">
+            <div class="phone-screen">
+              <div class="wallpaper" aria-hidden="true"><div></div><div></div><div></div></div>
+              <div class="camera" aria-hidden="true"></div>
+              <div class="status-bar" aria-hidden="true"><span>•••</span><span class="status-right"><svg viewBox="0 0 40 12"><path d="M1 11V9h2v2Zm4 0V6h2v5Zm4 0V3h2v8Zm4 0V0h2v11Z" fill="currentColor"/><path d="M21 4q6-6 12 0m-10 3q4-4 8 0m-5 3h2" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg><span class="battery"></span></span></div>
+              <div class="lock-clock"><p class="phone-date">Monday, October 19</p><p class="phone-time">09<span>:</span>41</p></div>
+
+              <div class="lock-widget">
+                <div id="panel-schedule" class="preview-panel" role="tabpanel" aria-labelledby="tab-schedule" tabindex="0">
+                  <div class="week-grid" role="list" aria-label="Sample seven-day schedule">
+                    <div class="week-day selected" role="listitem" aria-label="Monday 19: Focus, Sync"><div class="week-day-head"><span>MON</span><strong>19</strong></div><div class="week-events"><span class="week-event event-blue">Focus</span><span class="week-event event-cyan">Sync</span></div></div>
+                    <div class="week-day" role="listitem" aria-label="Tuesday 20: Plan, Walk"><div class="week-day-head"><span>TUE</span><strong>20</strong></div><div class="week-events"><span class="week-event event-amber">Plan</span><span class="week-event event-green">Walk</span></div></div>
+                    <div class="week-day" role="listitem" aria-label="Wednesday 21: Review"><div class="week-day-head"><span>WED</span><strong>21</strong></div><div class="week-events"><span class="week-event event-coral">Review</span></div></div>
+                    <div class="week-day" role="listitem" aria-label="Thursday 22: Draft, Break"><div class="week-day-head"><span>THU</span><strong>22</strong></div><div class="week-events"><span class="week-event event-blue">Draft</span><span class="week-event event-amber">Break</span></div></div>
+                    <div class="week-day" role="listitem" aria-label="Friday 23: Finish"><div class="week-day-head"><span>FRI</span><strong>23</strong></div><div class="week-events"><span class="week-event event-green">Finish</span></div></div>
+                    <div class="week-day" role="listitem" aria-label="Saturday 24: Rest"><div class="week-day-head"><span>SAT</span><strong>24</strong></div><div class="week-events"><span class="week-event event-cyan">Rest</span></div></div>
+                    <div class="week-day" role="listitem" aria-label="Sunday 25: Reset"><div class="week-day-head"><span>SUN</span><strong>25</strong></div><div class="week-events"><span class="week-event event-amber">Reset</span></div></div>
+                  </div>
+                  <div class="agenda-heading"><span>MONDAY'S AGENDA</span><span>4 EVENTS</span></div>
+                  <div class="agenda-list" aria-label="Monday's schedule">
+                    <div class="agenda-row"><time datetime="09:30">09:30</time><span class="agenda-stripe event-blue"></span><span>Creative focus</span></div>
+                    <div class="agenda-row"><time datetime="11:00">11:00</time><span class="agenda-stripe event-cyan"></span><span>Team catch-up</span></div>
+                    <div class="agenda-row"><time datetime="14:00">14:00</time><span class="agenda-stripe event-amber"></span><span>Make something great</span></div>
+                    <div class="agenda-row"><time datetime="17:00">17:00</time><span class="agenda-stripe event-green"></span><span>Evening walk</span></div>
+                  </div>
+                </div>
+                <div id="panel-notes" class="preview-panel" role="tabpanel" aria-labelledby="tab-notes" tabindex="0" hidden>
+                  <div class="note-card"><span class="note-label">A LITTLE REMINDER</span><h3>Progress over perfection.</h3><p>You don’t have to do it all today.<br>Just take the next step.</p></div>
+                  <div class="note-card note-secondary"><span class="note-label">IDEAS FOR LATER</span><p>A new reading nook.<br>A weekend by the sea.<br>That idea worth coming back to.</p></div>
+                </div>
+                <div id="panel-todos" class="preview-panel" role="tabpanel" aria-labelledby="tab-todos" tabindex="0" hidden>
+                  <div class="task-progress" role="progressbar" aria-label="Sample task completion" aria-valuemin="0" aria-valuemax="4" aria-valuenow="1"><span id="task-progress-fill"></span></div>
+                  <div class="task-list">
+                    <label class="task"><input type="checkbox" checked><span class="task-box"><svg><use href="#i-check"/></svg></span><span>Start with a glass of water</span></label>
+                    <label class="task"><input type="checkbox"><span class="task-box"><svg><use href="#i-check"/></svg></span><span>Finish the first draft</span></label>
+                    <label class="task"><input type="checkbox"><span class="task-box"><svg><use href="#i-check"/></svg></span><span>Make time for a walk</span></label>
+                    <label class="task"><input type="checkbox"><span class="task-box"><svg><use href="#i-check"/></svg></span><span>Plan something for yourself</span></label>
+                  </div>
+                  <div class="widget-bottom task-bottom"><span id="task-message">One down. You’ve got this.</span><span class="task-count" id="task-count">1 / 4</span><button id="reset-tasks" type="button" aria-label="Reset sample tasks">Reset</button></div>
+                </div>
+              </div>
+              <div class="screen-bottom" aria-hidden="true"><span><svg class="icon"><use href="#i-lock"/></svg></span><div class="home-indicator"></div><span class="camera-shortcut"><svg class="icon"><use href="#i-camera"/></svg></span></div>
+            </div>
+          </div>
+          <div class="phone-side side-power" aria-hidden="true"></div><div class="phone-side side-volume" aria-hidden="true"></div>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <section class="why-section" id="why" aria-labelledby="why-title"><div class="wrap why-layout">
+      <div class="section-intro"><h2 id="why-title">What matters,<br>in sight.</h2><p>Plans move. Ideas arrive. Little tasks add up. SchedPeek gives them a place on the screen you see first.</p></div>
+      <div class="feature-grid">
+        <article class="feature"><h3>Know what’s next.</h3><p>From a packed morning to a little time for yourself, keep your schedule in view.</p><button class="feature-link" type="button" data-preview="schedule">See the schedule <svg class="icon"><use href="#i-arrow"/></svg></button></article>
+        <article class="feature"><h3>Hold that thought.</h3><p>A bright idea. A helpful reminder. Keep the words you want to come back to close.</p><button class="feature-link" type="button" data-preview="notes">See the notes <svg class="icon"><use href="#i-arrow"/></svg></button></article>
+        <article class="feature"><h3>See your next step.</h3><p>Turn “I’ll remember” into something you can see. Keep today’s to-dos in view.</p><button class="feature-link" type="button" data-preview="todos">See the to-dos <svg class="icon"><use href="#i-arrow"/></svg></button></article>
+      </div>
+    </div></section>
+
+    <section class="rhythm-band" id="how" aria-labelledby="how-title"><div class="rhythm-section wrap"><div class="rhythm-heading"><h2 id="how-title">From your plans<br>to your lock screen.</h2><p>A simple path from what you need to remember to what you see throughout the day.</p></div><ol class="steps"><li><span class="step-number">1</span><div><h3>Make it yours.</h3><p>Start with the schedules, notes, and to-dos that matter to you.</p></div></li><li><span class="step-number">2</span><div><h3>Put your day in view.</h3><p>Bring those everyday essentials to your Android lock screen.</p></div></li><li><span class="step-number">3</span><div><h3>Take a peek. Keep going.</h3><p>A quick glance at what’s next, then back to your day.</p></div></li></ol></div></section>
+
+    <section class="closing wrap" aria-labelledby="closing-title"><div class="closing-copy"><h2 id="closing-title">Big plans.<br>Small peek.</h2><p>Meet the calm in your everyday.</p></div><div class="closing-action"><a class="button primary" href="#preview">Try the live preview <svg class="icon"><use href="#i-arrow"/></svg></a><span class="closing-platform"><svg class="icon"><use href="#i-android"/></svg> For your Android lock screen</span></div></section>
+  </main>
+  <footer class="site-footer wrap"><a class="brand footer-brand logo-wordmark" href="#" aria-label="SchedPeek home"><span class="wordmark-window"><img src="assets/schedpeek-wordmark.png" alt="SchedPeek" width="1983" height="793" decoding="async" loading="lazy"></span></a><p>A little clarity goes a long way. <a class="icon-credit" href="https://solar-icons.vercel.app/docs/v2/community/license" target="_blank" rel="noopener noreferrer">Solar icons by 480 Design</a></p><a class="footer-privacy" href="privacy/">Privacy Policy</a><a href="#preview">Explore the demo <span aria-hidden="true">↗</span></a></footer>
+</body>
+</html>
